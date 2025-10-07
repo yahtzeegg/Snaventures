@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Snaventures — Discover the Heart of Kenya</title>
+  <meta name="description" content="Snaventures — Your Gateway to Authentic Kenyan Adventures. Curated premium safaris to Masai Mara, Lake Naivasha and Namanga. Expert guides, personalized itineraries, unforgettable experiences." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --safari-green: #2f5d43;
+      --sunset-orange: #e67a2e;
+      --savanna-gold: #d9a441;
+      --deep-blue: #1b3659;
+      --warm-brown: #7a4a2b;
+      --charcoal: #222222;
+      --muted: #6b6b6b;
+      --max-width: 1200px;
+    }
+
+    /* Global */
+    body{
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--charcoal);
+      line-height: 1.6;
+      background: linear-gradient(180deg,#fff 0%, #f8faf7 100%);
+      -webkit-font-smoothing:antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container-xl { max-width: var(--max-width); }
+    
+    /* Skip to main content link */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--safari-green);
+      color: white;
+      padding: 8px;
+      z-index: 100;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+    }
+    .nav-link { 
+      color: var(--charcoal) !important; 
+      font-weight: 600; 
+      position: relative;
+      padding: 0.5rem 1rem !important;
+    }
+    .nav-link:hover, .nav-link:focus {
+      color: var(--sunset-orange) !important;
+    }
+    .navbar-brand { 
+      font-weight: 800; 
+      color: var(--safari-green); 
+      letter-spacing: .4px; 
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sticky-top { z-index: 1030; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+    }
+    .carousel-item {
+      min-height: 60vh;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .hero-overlay {
+      position:absolute;
+      inset:0;
+      background: linear-gradient(180deg, rgba(7,20,32,0.28) 0%, rgba(7,20,32,0.45) 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 6rem 1rem;
+    }
+    .hero-content {
+      color: #fff;
+      text-align: center;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      margin-bottom: .5rem;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    .hero p.lead {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.92);
+      margin-bottom: 1.25rem;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    .btn-primary-cta {
+      background: linear-gradient(90deg,var(--sunset-orange),var(--savanna-gold));
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      padding: .8rem 1.25rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 22px rgba(230,122,46,0.18);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .btn-primary-cta:hover, .btn-primary-cta:focus { 
+      transform: translateY(-4px); 
+      box-shadow: 0 12px 30px rgba(230,122,46,0.22); 
+      color: #fff;
+    }
+    .btn-outline-light:hover, .btn-outline-light:focus {
+      background-color: rgba(255,255,255,0.1);
+    }
+
+    /* Intro */
+    .intro {
+      margin-top: 2.5rem;
+      background: linear-gradient(180deg,#fff 0%, rgba(250,247,240,0.6) 100%);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(16,24,40,0.04);
+    }
+
+    /* Destinations grid */
+    .dest-card {
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform .18s ease, box-shadow .18s ease;
+      box-shadow: 0 6px 20px rgba(16,24,40,0.04);
+      background:#fff;
+      border: none;
+    }
+    .dest-card:hover, .dest-card:focus-within { 
+      transform: translateY(-8px); 
+      box-shadow: 0 18px 40px rgba(16,24,40,0.09); 
+    }
+    .dest-card .card-img-top { 
+      height: 200px; 
+      object-fit: cover; 
+      transition: transform .3s ease;
+    }
+    .dest-card:hover .card-img-top {
+      transform: scale(1.05);
+    }
+
+    /* Why choose us icons */
+    .feature-icon {
+      width:68px;height:68px;border-radius:14px;
+      display:flex;align-items:center;justify-content:center;
+      background: linear-gradient(180deg, rgba(47,93,67,0.08), rgba(122,74,43,0.04));
+      color: var(--safari-green);
+      font-size: 28px;
+      box-shadow: inset 0 -2px 0 rgba(0,0,0,0.02);
+      flex-shrink: 0;
+    }
+
+    /* Testimonials */
+    .testimonial {
+      background: linear-gradient(180deg, #fff, rgba(250,250,248,0.9));
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 8px 26px rgba(16,24,40,0.04);
+      border-left: 4px solid var(--savanna-gold);
+    }
+
+    /* Footer */
+    footer { 
+      margin-top: 3rem; 
+      color: var(--muted); 
+      padding: 2.5rem 0; 
+      font-size: .95rem; 
+      background-color: #f8f9fa;
+      border-top: 1px solid rgba(0,0,0,0.05);
+    }
+    .social-icon { 
+      width:38px;height:38px;border-radius:8px;
+      display:inline-flex;align-items:center;justify-content:center;
+      background:#fff;border:1px solid rgba(0,0,0,0.06);
+      margin-right:.5rem;
+      transition: all 0.2s ease;
+    }
+    .social-icon:hover, .social-icon:focus {
+      background-color: var(--safari-green);
+      color: white;
+      transform: translateY(-2px);
+    }
+    
+    /* Loading state for images */
+    .img-loading {
+      background-color: #f0f0f0;
+      background-image: linear-gradient(90deg, #f0f0f0 0px, #e8e8e8 40px, #f0f0f0 80px);
+      background-size: 600px;
+      animation: shine 1.6s infinite linear;
+    }
+    
+    @keyframes shine {
+      0% { background-position: -100px; }
+      100% { background-position: 140px; }
+    }
+
+    /* Focus styles */
+    *:focus {
+      outline: 2px solid var(--sunset-orange);
+      outline-offset: 2px;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width:768px){
+      .hero-overlay { padding: 3.5rem 1rem; }
+      .carousel-item { min-height: 48vh; }
+      .dest-card .card-img-top { height: 160px; }
+      .intro {
+        padding: 1.5rem;
+      }
+      .feature-icon {
+        width: 54px;
+        height: 54px;
+        font-size: 22px;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .hero-overlay {
+        padding: 2rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip to main content -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-xl">
+      <a class="navbar-brand" href="index.html" aria-label="Snaventures Home">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M3 12c0-5 4-9 9-9s9 4 9 9-4 9-9 9S3 17 3 12z" fill="url(#gradient)" />
+          <defs>
+            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e67a2e" />
+              <stop offset="100%" stop-color="#d9a441" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>Snaventures</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="packages.html">Tours</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Carousel -->
+  <header class="hero">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000" aria-label="Snaventures featured destinations">
+      <div class="carousel-inner">
+        <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1505678261036-a3fcc5e884ee?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=1b03f9cc61b1aa8a91b5671c1e38b6f0');" role="img" aria-label="Wildebeest migration in Masai Mara">
+        </div>
+        <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1508264165352-258a6ebff6d1?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=cb3fae2a4f54a4190c865d95b6f54d70');" role="img" aria-label="Elephants in Amboseli National Park with Mount Kilimanjaro in background">
+        </div>
+        <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1529963107501-2d5bd1e9f28a?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=dd89a5a5f6e6ef8e4a7b8c477d4f5dce');" role="img" aria-label="Hippos in Lake Naivasha">
+        </div>
+      </div>
+
+      <div class="hero-overlay">
+        <div class="hero-content">
+          <h1>Discover the Heart of Kenya</h1>
+          <p class="lead">Snaventures — Your Gateway to Authentic Kenyan Adventures. Curated luxury safaris, local experts, and unforgettable wildlife encounters across Masai Mara, Lake Naivasha, and Namanga.</p>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a class="btn btn-primary-cta" href="contact.html" role="button">Book Your Adventure</a>
+            <a class="btn btn-outline-light" href="destinations.html" role="button" style="border-color: rgba(255,255,255,0.22); color: #fff; font-weight:700;">Explore Destinations</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="container-xl mt-4">
+    <!-- Intro -->
+    <section class="intro" aria-labelledby="intro-heading">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <h2 id="intro-heading" style="color:var(--safari-green); font-weight:800;">Welcome to Snaventures</h2>
+          <p>At Snaventures, we craft immersive Kenyan safaris for discerning travelers. Our expert local guides, bespoke itineraries, and deep connections to communities ensure authentic experiences — from the thunder of the Great Migration to tranquil boat rides on Lake Naivasha. We balance luxury, conservation, and cultural respect.</p>
+          <ul style="color:var(--muted);">
+            <li><strong>Personalized itineraries:</strong> Tailored to pace, interests, and comfort level.</li>
+            <li><strong>Local expertise:</strong> Guides born and raised nearby — storytellers, trackers, and wildlife experts.</li>
+            <li><strong>Responsible travel:</strong> We partner with local communities and conservation projects.</li>
+          </ul>
+        </div>
+        <div class="col-lg-5 text-lg-end">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b5b37dad7f8bd1b3ab6c5d3df9f2b5a" alt="Sparring giraffes in golden light" class="img-fluid rounded" style="max-height:260px; object-fit:cover;" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Destinations -->
+    <section class="mt-5" aria-labelledby="featured-destinations">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 id="featured-destinations" style="font-weight:800;">Featured Destinations</h3>
+        <a href="destinations.html" class="text-decoration-none fw-bold" style="color:var(--safari-green);">View all &raquo;</a>
+      </div>
+
+      <div class="row g-4">
+        <!-- Masai Mara -->
+        <div class="col-md-4">
+          <article class="dest-card card h-100">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=e2c3a8b3f5e6b8e2ecfb0f7f3ae1aabb" class="card-img-top" alt="Hot Air Balloon over Masai Mara at sunrise" loading="lazy">
+            <div class="card-body">
+              <h5 class="card-title">Masai Mara</h5>
+              <p class="card-text">Witness the Great Migration, track the Big Five, and rise early for unforgettable hot-air balloon safaris above endless grasslands.</p>
+              <a href="destinations.html#masai-mara" class="stretched-link" aria-label="Learn more about Masai Mara"></a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Lake Naivasha -->
+        <div class="col-md-4">
+          <article class="dest-card card h-100">
+            <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=0b3b4a1a8f3e2f7b1f9d8a63f0c2d3a6" class="card-img-top" alt="Boat ride on Lake Naivasha at sunrise with hippos" loading="lazy">
+            <div class="card-body">
+              <h5 class="card-title">Lake Naivasha</h5>
+              <p class="card-text">Tranquil boat rides, hippo spotting, prolific birdlife, and Crescent Island walks—perfect for intimate wildlife encounters.</p>
+              <a href="destinations.html#lake-naivasha" class="stretched-link" aria-label="Learn more about Lake Naivasha"></a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Namanga -->
+        <div class="col-md-4">
+          <article class="dest-card card h-100">
+            <img src="https://images.unsplash.com/photo-1558981285-6cbe28d7f3d4?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=c56f2b2f6c0f5b0d3f0f6a7b8d9e2c3d" class="card-img-top" alt="Scenic view of Mount Kilimanjaro from Namanga" loading="lazy">
+            <div class="card-body">
+              <h5 class="card-title">Namanga</h5>
+              <p class="card-text">A vibrant cultural crossroads with sweeping views of Mount Kilimanjaro and a gateway to Amboseli's legendary elephant herds.</p>
+              <a href="destinations.html#namanga" class="stretched-link" aria-label="Learn more about Namanga"></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="mt-5" aria-labelledby="why-choose-us">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <h3 id="why-choose-us" style="font-weight:800;">Why Choose Snaventures?</h3>
+          <p style="color:var(--muted);">A promise of authenticity, safety, and exceptional service. We build experiences that linger long after you return home.</p>
+          <div class="row g-3">
+            <div class="col-6 d-flex gap-3 align-items-start">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 10c3-5 9-5 12 0"/>
+                </svg>
+              </div>
+              <div>
+                <strong>Expert Local Guides</strong>
+                <div class="text-muted">Trackers and storytellers with deep local knowledge.</div>
+              </div>
+            </div>
+            <div class="col-6 d-flex gap-3 align-items-start">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                </svg>
+              </div>
+              <div>
+                <strong>Customizable Packages</strong>
+                <div class="text-muted">Tailored itineraries to meet your wishes and pace.</div>
+              </div>
+            </div>
+            <div class="col-6 d-flex gap-3 align-items-start">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                </svg>
+              </div>
+              <div>
+                <strong>24/7 Support</strong>
+                <div class="text-muted">Local support teams available around the clock.</div>
+              </div>
+            </div>
+            <div class="col-6 d-flex gap-3 align-items-start">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12h18"/>
+                </svg>
+              </div>
+              <div>
+                <strong>Best Value Guarantee</strong>
+                <div class="text-muted">Premium experiences crafted with cost-awareness.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="col-lg-6">
+          <h5 style="font-weight:700;">Traveler Stories</h5>
+          <div class="mt-3">
+            <div class="testimonial mb-3">
+              <p class="mb-2"><em>"The Great Migration balloon ride was everything we dreamed of — Snaventures handled every detail. Our guide Musa made this trip unforgettable."</em></p>
+              <div class="d-flex align-items-center gap-3">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=120" alt="Portrait of Laura and Marc" class="rounded-circle" style="width:44px;height:44px;object-fit:cover;" loading="lazy">
+                <div><strong>Laura &amp; Marc — UK</strong><div class="text-muted" style="font-size:.85rem;">July 2024</div></div>
+              </div>
+            </div>
+
+            <div class="testimonial">
+              <p class="mb-2"><em>"Amazing family trip — hippos at Lake Naivasha and a private walking tour. Seamless and personal."</em></p>
+              <div class="d-flex align-items-center gap-3">
+                <img src="https://images.unsplash.com/photo-1545996124-1f76f2b6b8fe?q=80&w=120" alt="Portrait of the Omotoso family" class="rounded-circle" style="width:44px;height:44px;object-fit:cover;" loading="lazy">
+                <div><strong>The Omotoso Family — Kenya</strong><div class="text-muted" style="font-size:.85rem;">January 2025</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA strip -->
+    <section class="mt-5 py-4" style="border-radius:12px; background: linear-gradient(90deg, rgba(230,122,46,0.06), rgba(217,164,65,0.04));">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <div>
+          <h4 style="margin:0; font-weight:800;">Ready to plan your Kenyan journey?</h4>
+          <p class="mb-0 text-muted">Connect with our travel experts for a bespoke itinerary and effortless bookings.</p>
+        </div>
+        <div>
+          <a class="btn btn-primary-cta" href="contact.html">Speak with an Expert</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="container-xl">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <div style="font-weight:800; color:var(--safari-green);">Snaventures</div>
+        <div class="mt-2">Your Gateway to Authentic Kenyan Adventures.</div>
+        <div class="mt-2">Email: <a href="mailto:snaventuresa@gmail.com">snaventuresa@gmail.com</a></div>
+        <div class="mt-3">
+          <a class="social-icon" href="#" aria-label="Visit our Facebook page">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+          </a>
+          <a class="social-icon" href="#" aria-label="Visit our Instagram profile">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a class="social-icon" href="#" aria-label="Visit our Twitter page">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723 10.033 10.033 0 01-3.127 1.184 4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-md-6 text-md-end mt-3 mt-md-0">
+        <div><a href="destinations.html">Destinations</a> &nbsp;|&nbsp; <a href="packages.html">Tours</a> &nbsp;|&nbsp; <a href="about.html">About</a> &nbsp;|&nbsp; <a href="contact.html">Contact</a></div>
+        <div class="mt-2 text-muted">&copy; <span id="year"></span> Snaventures. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Lightweight accessibility for carousel - pause on focus
+    const heroCarousel = document.getElementById('heroCarousel');
+    if (heroCarousel) {
+      heroCarousel.addEventListener('mouseenter', () => {
+        const carousel = bootstrap.Carousel.getInstance(heroCarousel);
+        if (carousel) carousel.pause();
+      });
+      heroCarousel.addEventListener('mouseleave', () => {
+        const carousel = bootstrap.Carousel.getInstance(heroCarousel);
+        if (carousel) carousel.cycle();
+      });
+    }
+    
+    // Add loading state to images for better UX
+    document.addEventListener('DOMContentLoaded', function() {
+      const images = document.querySelectorAll('img');
+      images.forEach(img => {
+        // If image is already cached (complete) then skip
+        if (img.complete) return;
+        
+        // Add loading class while image loads
+        img.classList.add('img-loading');
+        
+        img.addEventListener('load', function() {
+          this.classList.remove('img-loading');
+        });
+        
+        img.addEventListener('error', function() {
+          this.classList.remove('img-loading');
+          // Optionally add a placeholder or error message
+        });
+      });
+    });
+  </script>
+</body>
+</html>
